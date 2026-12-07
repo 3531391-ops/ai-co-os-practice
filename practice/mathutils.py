@@ -21,3 +21,8 @@ def clamp(value, low, high):
 def word_count(text):
     """Count whitespace-separated words in text."""
     return len(text.split())
+
+
+def reverse_words(text):
+    """Return the whitespace-separated words in reverse order, joined by spaces."""
+    return " ".join(reversed(text.split()))
