@@ -1,6 +1,6 @@
 import pytest
 
-from practice.mathutils import add, clamp, is_even, word_count
+from practice.mathutils import add, clamp, is_even, reverse_words, word_count
 
 
 def test_add():
@@ -27,3 +27,16 @@ def test_clamp_rejects_bad_range():
 def test_word_count():
     assert word_count("the quick brown fox") == 4
     assert word_count("   ") == 0
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("the quick brown fox", "fox brown quick the"),
+        ("", ""),
+        ("   ", ""),
+        ("  the   quick brown  ", "brown quick the"),
+    ],
+)
+def test_reverse_words(text, expected):
+    assert reverse_words(text) == expected
